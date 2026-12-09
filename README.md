@@ -549,9 +549,15 @@ import osimport jsonimport datetimeimport reimport pandas as pdfrom datetime imp
 You can keep this as your reference notebook in Databricks.
 
 ```
-# ==========================================# 1. PYSPARK SQL# ==========================================
+# ==========================================
+# 1. PYSPARK SQL
+# ==========================================
 from pyspark.sql import SparkSession, Row, DataFrame
-# ==========================================# 2. PYSPARK FUNCTIONS# ==========================================
+
+
+# ==========================================
+# 2. PYSPARK FUNCTIONS
+# ==========================================
 from pyspark.sql.functions import (
       col,
       lit,
@@ -581,7 +587,10 @@ from pyspark.sql.functions import (
       collect_list,
       collect_set
 )
-# ==========================================# 3. PYSPARK DATA TYPES# ==========================================
+
+# ==========================================
+# 3. PYSPARK DATA TYPES
+# ==========================================
 from pyspark.sql.types import (
       StructType, 
       tructField,
@@ -598,7 +607,10 @@ from pyspark.sql.types import (
       MapType,
       BinaryType
 )
-# ==========================================# 4. DATE AND TIME# ==========================================
+
+# ==========================================
+# 4. DATE AND TIME
+# ==========================================
 from pyspark.sql.functions import (
       current_date,
       current_timestamp,
@@ -617,7 +629,10 @@ from pyspark.sql.functions import (
       trunc,
       date_trunc
 )
-# ==========================================# 5. WINDOW FUNCTIONS# ==========================================
+
+# ==========================================
+# 5. WINDOW FUNCTIONS
+# ==========================================
 from pyspark.sql.window import Window
 
 from pyspark.sql.functions import (
@@ -629,9 +644,16 @@ from pyspark.sql.functions import (
       first,
       last
 )
-# ==========================================# 6. DELTA LAKE# ==========================================
+
+# ==========================================
+# 6. DELTA LAKE
+# ==========================================
 from delta.tables import DeltaTable
-# ==========================================# 7. PYTHON LIBRARIES# ==========================================
+
+
+# ==========================================
+# 7. PYTHON LIBRARIES
+# ==========================================
 import osimport json
 ```
 
