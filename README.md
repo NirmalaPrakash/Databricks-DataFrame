@@ -1,6 +1,3 @@
-# Databricks-DataFrame
-DataFrame in Pyspark
-
 # **What is a DataFrame in Databricks?**
 
 A **DataFrame in Databricks is a distributed collection of data organized into rows and columns**, similar to a table in SQL Server or a spreadsheet in Excel.
@@ -36,12 +33,15 @@ Each row represents a customer. Each column represents a customer attribute.
 
 ## **2. How to create a DataFrame in Databricks**
 
-Let's create a DataFrame using PySpark.
-
 **Step 1: Create sample data**
 
 ```
-data = [    (101, "Arun", "Bangalore", 50000),    (102, "Ravi", "Chennai", 60000),    (103, "Priya", "Hyderabad", 70000),    (104, "Kumar", "Bangalore", 45000)]
+data = [
+      (101, "Arun", "Bangalore", 50000),
+      (102, "Ravi", "Chennai", 60000),
+      (103, "Priya", "Hyderabad", 70000),
+      (104, "Kumar", "Bangalore", 45000)
+]
 ```
 
 **Step 2: Define column names**
@@ -71,10 +71,6 @@ display(df)
 ```
 
 Output:
-
-**df**
-
-DataFrame
 
 | CustomerID | Name  | City      | Salary |
 | ---------- | ----- | --------- | ------ |
