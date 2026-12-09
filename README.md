@@ -175,7 +175,9 @@ import pandas as pddata = {
       "Salary": [50000, 60000, 70000]
 }
 
-pdf = pd.DataFrame(data)df = spark.createDataFrame(pdf)
+pdf = pd.DataFrame(data)
+
+df = spark.createDataFrame(pdf)
 
 display(df)
 ```
