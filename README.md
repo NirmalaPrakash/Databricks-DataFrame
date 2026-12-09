@@ -295,7 +295,9 @@ Below is a practical import reference for your Azure Data Engineering learning.
 These are the most commonly used imports.
 
 ```
-from pyspark.sql import SparkSessionfrom pyspark.sql import Rowfrom pyspark.sql import DataFrame
+from pyspark.sql import SparkSession
+from pyspark.sql import Row
+from pyspark.sql import DataFrame
 ```
 
 | Import         | Purpose                  |
@@ -379,13 +381,44 @@ Important data types:
 Example:
 
 ```
-from pyspark.sql.types import (    StructType,    StructField,    IntegerType,    StringType,    DoubleType)schema = StructType([    StructField("CustomerID", IntegerType(), True),    StructField("Name", StringType(), True),    StructField("Salary", DoubleType(), True)])
+from pyspark.sql.types import (
+      StructType,
+      StructField,
+      IntegerType,
+      StringType,
+      DoubleType
+)
+
+schema = StructType([
+      StructField("CustomerID", IntegerType(), True),
+      StructField("Name", StringType(), True),
+      StructField("Salary", DoubleType(), True)   
+])
 ```
 
 ## **4. Date and Timestamp Functions**
 
 ```
-from pyspark.sql.functions import (    current_date,    current_timestamp,    to_date,    to_timestamp,    date_format,    year,    month,    day,    datediff,    date_add,    date_sub,    months_between,    add_months,    last_day,    trunc,    date_trunc,    unix_timestamp,    from_unixtime)
+from pyspark.sql.functions import (
+      current_date,
+      current_timestamp,
+      to_date,
+      to_timestamp,
+      date_format,
+      year,
+      month,
+      day,
+      datediff,
+      date_add,
+      date_sub,
+      months_between,
+      add_months,
+      last_day,
+      trunc,
+      date_trunc,
+      unix_timestamp,
+      from_unixtime
+)
 ```
 
 These are useful for incremental loading, CDC, audit columns and date-based transformations.
@@ -395,7 +428,20 @@ These are useful for incremental loading, CDC, audit columns and date-based tran
 Very important
 
 ```
-from pyspark.sql.window import Windowfrom pyspark.sql.functions import (    row_number,    rank,    dense_rank,    lag,    lead,    first,    last,    sum,    avg,    count)
+from pyspark.sql.window import Window
+
+from pyspark.sql.functions import (
+      row_number,
+      rank,
+      dense_rank,
+      lag,
+      lead,
+      first,
+      last,
+      sum,
+      avg,
+      count
+)
 ```
 
 | Function       | Purpose                       |
@@ -412,19 +458,30 @@ from pyspark.sql.window import Windowfrom pyspark.sql.functions import (    row_
 Example:
 
 ```
-from pyspark.sql.window import Windowfrom pyspark.sql.functions import row_number, colwindow_spec = Window.partitionBy("Department") \                    .orderBy(col("Salary").desc())df = df.withColumn(    "Rank",    row_number().over(window_spec))
+from pyspark.sql.window import Window
+
+from pyspark.sql.functions import row_number, col
+
+window_spec = Window.partitionBy("Department") \
+                    .orderBy(col("Salary").desc())
+
+df = df.withColumn("Rank", row_number().over(window_spec)
+)
 ```
 
 ## **6. PySpark Streaming**
 
 ```
-from pyspark.sql.functions import (    window,    current_timestamp,    col)
+from pyspark.sql.functions import (window, current_timestamp, col)
 ```
 
 Streaming operations generally use the DataFrame API:
 
 ```
-df = spark.readStream \    .format("cloudFiles") \    .option("cloudFiles.format", "json") \    .load("/mnt/landing/")
+df = spark.readStream \
+          .format("cloudFiles") \
+          .option("cloudFiles.format", "json") \
+          .load("/mnt/landing/")
 ```
 
 Important concepts:
@@ -465,7 +522,9 @@ Useful for:
 Example:
 
 ```
-from delta.tables import DeltaTabledelta_table = DeltaTable.forName(    spark,    "banking.silver.customers")
+from delta.tables import DeltaTable
+
+delta_table = DeltaTable.forName(spark, "banking.silver.customers")
 ```
 
 ## **9. Python imports useful for PySpark Data Engineering**
@@ -490,7 +549,90 @@ import osimport jsonimport datetimeimport reimport pandas as pdfrom datetime imp
 You can keep this as your reference notebook in Databricks.
 
 ```
-# ==========================================# 1. PYSPARK SQL# ==========================================from pyspark.sql import SparkSession, Row, DataFrame# ==========================================# 2. PYSPARK FUNCTIONS# ==========================================from pyspark.sql.functions import (    col, lit, expr, when,    coalesce, isnull, isnotnull,    concat, concat_ws, substring,    length, upper, lower, trim,    split, regexp_replace, regexp_extract,    round, abs,    sum, avg, count, min, max,    countDistinct, collect_list, collect_set)# ==========================================# 3. PYSPARK DATA TYPES# ==========================================from pyspark.sql.types import (    StructType, StructField,    StringType, IntegerType, LongType,    FloatType, DoubleType, DecimalType,    BooleanType, DateType, TimestampType,    ArrayType, MapType, BinaryType)# ==========================================# 4. DATE AND TIME# ==========================================from pyspark.sql.functions import (    current_date, current_timestamp,    to_date, to_timestamp, date_format,    year, month, dayofmonth,    datediff, date_add, date_sub,    months_between, add_months, last_day,    trunc, date_trunc)# ==========================================# 5. WINDOW FUNCTIONS# ==========================================from pyspark.sql.window import Windowfrom pyspark.sql.functions import (    row_number, rank, dense_rank,    lag, lead, first, last)# ==========================================# 6. DELTA LAKE# ==========================================from delta.tables import DeltaTable# ==========================================# 7. PYTHON LIBRARIES# ==========================================import osimport json
+# ==========================================# 1. PYSPARK SQL# ==========================================
+from pyspark.sql import SparkSession, Row, DataFrame
+# ==========================================# 2. PYSPARK FUNCTIONS# ==========================================
+from pyspark.sql.functions import (
+      col,
+      lit,
+      expr,
+      when,
+      coalesce,
+      isnull,
+      isnotnull,
+      concat,
+      concat_ws,
+      substring,
+      length,
+      upper,
+      lower,
+      trim,
+      split,
+      regexp_replace,
+      regexp_extract,
+      round,
+      abs,
+      sum,
+      avg,
+      count,
+      min,
+      max,
+      countDistinct,
+      collect_list,
+      collect_set
+)
+# ==========================================# 3. PYSPARK DATA TYPES# ==========================================
+from pyspark.sql.types import (
+      StructType, 
+      tructField,
+      StringType,
+      IntegerType,
+      LongType,
+      FloatType,
+      DoubleType,
+      DecimalType,
+      BooleanType,
+      DateType,
+      TimestampType,
+      ArrayType,
+      MapType,
+      BinaryType
+)
+# ==========================================# 4. DATE AND TIME# ==========================================
+from pyspark.sql.functions import (
+      current_date,
+      current_timestamp,
+      to_date,
+      to_timestamp,
+      date_format,
+      year,
+      month,
+      dayofmonth,
+      datediff,
+      date_add,
+      date_sub,
+      months_between,
+      add_months,
+      last_day,
+      trunc,
+      date_trunc
+)
+# ==========================================# 5. WINDOW FUNCTIONS# ==========================================
+from pyspark.sql.window import Window
+
+from pyspark.sql.functions import (
+      row_number,
+      rank,
+      dense_rank,
+      lag,
+      lead,
+      first,
+      last
+)
+# ==========================================# 6. DELTA LAKE# ==========================================
+from delta.tables import DeltaTable
+# ==========================================# 7. PYTHON LIBRARIES# ==========================================
+import osimport json
 ```
 
 ## **11. What should you prioritize as an Azure Data Engineer?**
