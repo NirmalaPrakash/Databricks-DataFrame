@@ -21,13 +21,9 @@ This data can be stored in a PySpark DataFrame.
 
 **DataFrame structure**
 
-# **Rows**
+# **Rows:** Individual records
 
-Individual records
-
-# **Columns**
-
-Fields / attributes
+# **Columns:** Fields / attributes
 
 Each row represents a customer. Each column represents a customer attribute.
 
@@ -168,7 +164,6 @@ df = spark.createDataFrame(data)
 
 display(df)
 ```
-
 Here, dictionary keys become column names.
 
 ## **Method 4: Pandas DataFrame**
@@ -227,7 +222,7 @@ Here, we first create an RDD and then convert it into a DataFrame.
 This method allows you to define column names and data types.
 
 ```
-from pyspark.sql.types import (StructType,    StructField,    IntegerType,    StringType)
+from pyspark.sql.types import (StructType, StructField, IntegerType, StringType)
 
 data = [
       (101, "Arun", 50000),
@@ -241,7 +236,9 @@ schema = StructType(
       StructField("Salary", IntegerType(), True)]
 )
 
-rdd = spark.sparkContext.parallelize(data)df = spark.createDataFrame(rdd, schema)
+rdd = spark.sparkContext.parallelize(data)
+
+df = spark.createDataFrame(rdd, schema)
 
 display(df)
 ```
