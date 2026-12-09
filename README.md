@@ -129,7 +129,9 @@ data = [
       (103, "Priya", 70000)
 ]
 
-columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)
+columns = ["ID", "Name", "Salary"]
+
+df = spark.createDataFrame(data, columns)
 
 display(df)
 ```
@@ -143,7 +145,9 @@ data = [
       [103, "Priya", 70000]
 ]
 
-columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)
+columns = ["ID", "Name", "Salary"]
+
+df = spark.createDataFrame(data, columns)
 
 display(df)
 ```
@@ -498,7 +502,11 @@ Important concepts:
 These are useful but not required for your initial Data Engineering learning.
 
 ```
-from pyspark.ml.feature import StringIndexerfrom pyspark.ml.feature import VectorAssemblerfrom pyspark.ml.feature import OneHotEncoderfrom pyspark.ml.classification import LogisticRegressionfrom pyspark.ml.regression import LinearRegression
+from pyspark.ml.feature import StringIndexer
+from pyspark.ml.feature import VectorAssembler
+from pyspark.ml.feature import OneHotEncoder
+from pyspark.ml.classification import LogisticRegression
+from pyspark.ml.regression import LinearRegression
 ```
 
 ## **8. Delta Lake imports**
