@@ -282,3 +282,230 @@ As a Data Engineer, remember these five concepts:
 
 ## For more information check here
 https://learn.microsoft.com/en-us/azure/databricks/pyspark/reference/classes/dataframe
+
+
+# **Core PySpark Imports List for Data Engineers**
+
+In Azure Databricks, PySpark provides different modules and classes for DataFrame creation, transformations, data types, functions, dates, timestamps, window operations, and data processing.
+
+Below is a practical import reference for your Azure Data Engineering learning.
+
+## **1. Basic PySpark imports**
+
+These are the most commonly used imports.
+
+```
+from pyspark.sql import SparkSessionfrom pyspark.sql import Rowfrom pyspark.sql import DataFrame
+```
+
+| Import         | Purpose                  |
+| -------------- | ------------------------ |
+| `SparkSession` | Entry point to Spark     |
+| `Row`          | Create named row objects |
+| `DataFrame`    | PySpark DataFrame class  |
+
+**Note:** In Databricks notebooks, `spark` is generally already available. You don't need to create a SparkSession manually.
+
+## **2. PySpark SQL Functions**
+
+Very important
+
+```
+from pyspark.sql.functions import *
+```
+
+This imports all public functions. In production projects, explicit imports are often preferable.
+
+Important functions:
+
+| Function           | Purpose                             |
+| ------------------ | ----------------------------------- |
+| `col()`            | Reference a column                  |
+| `lit()`            | Create a literal column             |
+| `expr()`           | Execute SQL expressions             |
+| `when()`           | Conditional logic                   |
+| `otherwise()`      | Default condition                   |
+| `coalesce()`       | First non-null value                |
+| `isnull()`         | Check NULL                          |
+| `isnotnull()`      | Check NOT NULL                      |
+| `concat()`         | Combine strings                     |
+| `concat_ws()`      | Combine strings with separator      |
+| `substring()`      | Extract substring                   |
+| `length()`         | String length                       |
+| `upper()`          | Uppercase                           |
+| `lower()`          | Lowercase                           |
+| `trim()`           | Remove spaces                       |
+| `split()`          | Split strings                       |
+| `regexp_replace()` | Replace using regex                 |
+| `regexp_extract()` | Extract using regex                 |
+| `round()`          | Round numbers                       |
+| `abs()`            | Absolute value                      |
+| `sum()`            | Sum                                 |
+| `avg()`            | Average                             |
+| `count()`          | Count                               |
+| `min()`            | Minimum                             |
+| `max()`            | Maximum                             |
+| `countDistinct()`  | Count unique values                 |
+| `collect_list()`   | Collect values including duplicates |
+| `collect_set()`    | Collect unique values               |
+
+## **3. PySpark Data Types**
+
+Very important
+
+```
+from pyspark.sql.types import *
+```
+
+Important data types:
+
+| Import          | Purpose                   |
+| --------------- | ------------------------- |
+| `StructType`    | Define DataFrame schema   |
+| `StructField`   | Define individual columns |
+| `StringType`    | String                    |
+| `IntegerType`   | Integer                   |
+| `LongType`      | Long integer              |
+| `FloatType`     | Float                     |
+| `DoubleType`    | Double                    |
+| `DecimalType`   | Decimal precision         |
+| `BooleanType`   | True / False              |
+| `DateType`      | Date                      |
+| `TimestampType` | Timestamp                 |
+| `ArrayType`     | Array                     |
+| `MapType`       | Key-value structure       |
+| `BinaryType`    | Binary data               |
+
+Example:
+
+```
+from pyspark.sql.types import (    StructType,    StructField,    IntegerType,    StringType,    DoubleType)schema = StructType([    StructField("CustomerID", IntegerType(), True),    StructField("Name", StringType(), True),    StructField("Salary", DoubleType(), True)])
+```
+
+## **4. Date and Timestamp Functions**
+
+```
+from pyspark.sql.functions import (    current_date,    current_timestamp,    to_date,    to_timestamp,    date_format,    year,    month,    day,    datediff,    date_add,    date_sub,    months_between,    add_months,    last_day,    trunc,    date_trunc,    unix_timestamp,    from_unixtime)
+```
+
+These are useful for incremental loading, CDC, audit columns and date-based transformations.
+
+## **5. Window Functions**
+
+Very important
+
+```
+from pyspark.sql.window import Windowfrom pyspark.sql.functions import (    row_number,    rank,    dense_rank,    lag,    lead,    first,    last,    sum,    avg,    count)
+```
+
+| Function       | Purpose                       |
+| -------------- | ----------------------------- |
+| `Window`       | Define window specification   |
+| `row_number()` | Assign sequential row numbers |
+| `rank()`       | Assign rank with gaps         |
+| `dense_rank()` | Assign rank without gaps      |
+| `lag()`        | Access previous row           |
+| `lead()`       | Access next row               |
+| `first()`      | First value                   |
+| `last()`       | Last value                    |
+
+Example:
+
+```
+from pyspark.sql.window import Windowfrom pyspark.sql.functions import row_number, colwindow_spec = Window.partitionBy("Department") \                    .orderBy(col("Salary").desc())df = df.withColumn(    "Rank",    row_number().over(window_spec))
+```
+
+## **6. PySpark Streaming**
+
+```
+from pyspark.sql.functions import (    window,    current_timestamp,    col)
+```
+
+Streaming operations generally use the DataFrame API:
+
+```
+df = spark.readStream \    .format("cloudFiles") \    .option("cloudFiles.format", "json") \    .load("/mnt/landing/")
+```
+
+Important concepts:
+
+- `readStream`
+- `writeStream`
+- `foreachBatch`
+- `checkpointLocation`
+- `trigger`
+- `window`
+
+## **7. PySpark ML and Advanced Imports**
+
+These are useful but not required for your initial Data Engineering learning.
+
+```
+from pyspark.ml.feature import StringIndexerfrom pyspark.ml.feature import VectorAssemblerfrom pyspark.ml.feature import OneHotEncoderfrom pyspark.ml.classification import LogisticRegressionfrom pyspark.ml.regression import LinearRegression
+```
+
+## **8. Delta Lake imports**
+
+For Delta Lake operations:
+
+```
+from delta.tables import DeltaTable
+```
+
+Useful for:
+
+- MERGE
+- UPDATE
+- DELETE
+- UPSERT
+- CDC
+- Incremental loading
+- SCD Type 1 and Type 2
+
+Example:
+
+```
+from delta.tables import DeltaTabledelta_table = DeltaTable.forName(    spark,    "banking.silver.customers")
+```
+
+## **9. Python imports useful for PySpark Data Engineering**
+
+These are Python libraries, not PySpark modules.
+
+```
+import osimport jsonimport datetimeimport reimport pandas as pdfrom datetime import date, datetime, timedelta
+```
+
+| Library    | Purpose                       |
+| ---------- | ----------------------------- |
+| `os`       | File and directory operations |
+| `json`     | JSON processing               |
+| `datetime` | Date and time processing      |
+| `re`       | Regular expressions           |
+| `pandas`   | Pandas DataFrame processing   |
+| `logging`  | Application logging           |
+
+# **10. Complete PySpark import cheat sheet**
+
+You can keep this as your reference notebook in Databricks.
+
+```
+# ==========================================# 1. PYSPARK SQL# ==========================================from pyspark.sql import SparkSession, Row, DataFrame# ==========================================# 2. PYSPARK FUNCTIONS# ==========================================from pyspark.sql.functions import (    col, lit, expr, when,    coalesce, isnull, isnotnull,    concat, concat_ws, substring,    length, upper, lower, trim,    split, regexp_replace, regexp_extract,    round, abs,    sum, avg, count, min, max,    countDistinct, collect_list, collect_set)# ==========================================# 3. PYSPARK DATA TYPES# ==========================================from pyspark.sql.types import (    StructType, StructField,    StringType, IntegerType, LongType,    FloatType, DoubleType, DecimalType,    BooleanType, DateType, TimestampType,    ArrayType, MapType, BinaryType)# ==========================================# 4. DATE AND TIME# ==========================================from pyspark.sql.functions import (    current_date, current_timestamp,    to_date, to_timestamp, date_format,    year, month, dayofmonth,    datediff, date_add, date_sub,    months_between, add_months, last_day,    trunc, date_trunc)# ==========================================# 5. WINDOW FUNCTIONS# ==========================================from pyspark.sql.window import Windowfrom pyspark.sql.functions import (    row_number, rank, dense_rank,    lag, lead, first, last)# ==========================================# 6. DELTA LAKE# ==========================================from delta.tables import DeltaTable# ==========================================# 7. PYTHON LIBRARIES# ==========================================import osimport json
+```
+
+## **11. What should you prioritize as an Azure Data Engineer?**
+
+Based on your SQL Server and SSIS background and your Databricks learning path, I recommend this priority:
+
+| Priority | Module                  | Importance    |
+| -------- | ----------------------- | ------------- |
+| 1        | `pyspark.sql.functions` | Essential     |
+| 2        | `pyspark.sql.types`     | Essential     |
+| 3        | DataFrame and Row       | Essential     |
+| 4        | Window functions        | Essential     |
+| 5        | Date and Timestamp      | Essential     |
+| 6        | Delta Lake              | Essential     |
+| 7        | Python JSON and OS      | High          |
+| 8        | Structured Streaming    | High          |
+| 9        | PySpark ML              | Low initially |
+
