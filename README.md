@@ -21,9 +21,8 @@ This data can be stored in a PySpark DataFrame.
 
 **DataFrame structure**
 
-# **Rows:** Individual records
-
-# **Columns:** Fields / attributes
+- `Rows` = Individual records
+- `Columns` = Fields / attributes
 
 Each row represents a customer. Each column represents a customer attribute.
 
