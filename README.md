@@ -206,9 +206,10 @@ RDD stands for Resilient Distributed Dataset.
 
 ```
 data = [
-(101, "Arun", 50000),
-(102, "Ravi", 60000),
-(103, "Priya", 70000)]
+      (101, "Arun", 50000),
+      (102, "Ravi", 60000),
+      (103, "Priya", 70000)
+]
 
 rdd = spark.sparkContext.parallelize(data)
 
@@ -232,11 +233,11 @@ data = [
       (103, "Priya", 70000)
 ]
 
-schema = StructType(
-      [StructField("ID", IntegerType(), True),
+schema = StructType([
+      StructField("ID", IntegerType(), True),
       StructField("Name", StringType(), True),
-      StructField("Salary", IntegerType(), True)]
-)
+      StructField("Salary", IntegerType(), True)
+])
 
 rdd = spark.sparkContext.parallelize(data)
 
@@ -478,9 +479,9 @@ from pyspark.sql.functions import (window, current_timestamp, col)
 Streaming operations generally use the DataFrame API:
 
 ```
-df = spark.readStream \
-          .format("cloudFiles") \
-          .option("cloudFiles.format", "json") \
+df = spark.readStream\
+          .format("cloudFiles")\
+          .option("cloudFiles.format", "json")\
           .load("/mnt/landing/")
 ```
 
