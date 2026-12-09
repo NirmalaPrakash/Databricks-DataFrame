@@ -110,6 +110,7 @@ Output:
 
 The different ways to create a PySpark DataFrame using `spark.createDataFrame()`
 
+
 # **1. Different ways to use createDataFrame()**
 
 | # | Input type           | Example                              |
@@ -127,13 +128,25 @@ Let's understand each one.
 ## **Method 1: List of Tuples**
 
 ```
-data = [    (101, "Arun", 50000),    (102, "Ravi", 60000),    (103, "Priya", 70000)]columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)display(df)
+data = [
+      (101, "Arun", 50000),
+      (102, "Ravi", 60000),
+      (103, "Priya", 70000)
+]
+
+columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)display(df)
 ```
 
 ## **Method 2: List of Lists**
 
 ```
-data = [    [101, "Arun", 50000],    [102, "Ravi", 60000],    [103, "Priya", 70000]]columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)display(df)
+data = [
+      [101, "Arun", 50000],
+      [102, "Ravi", 60000],
+      [103, "Priya", 70000]
+]
+
+columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)display(df)
 ```
 
 Difference: Tuples use `()` whereas lists use `[]`.
@@ -141,7 +154,13 @@ Difference: Tuples use `()` whereas lists use `[]`.
 ## **Method 3: List of Dictionaries**
 
 ```
-data = [    {"ID": 101, "Name": "Arun", "Salary": 50000},    {"ID": 102, "Name": "Ravi", "Salary": 60000},    {"ID": 103, "Name": "Priya", "Salary": 70000}]df = spark.createDataFrame(data)display(df)
+data = [
+      {"ID": 101, "Name": "Arun", "Salary": 50000},
+      {"ID": 102, "Name": "Ravi", "Salary": 60000},
+      {"ID": 103, "Name": "Priya", "Salary": 70000}
+]
+
+df = spark.createDataFrame(data)display(df)
 ```
 
 Here, dictionary keys become column names.
@@ -149,7 +168,13 @@ Here, dictionary keys become column names.
 ## **Method 4: Pandas DataFrame**
 
 ```
-import pandas as pddata = {    "ID": [101, 102, 103],    "Name": ["Arun", "Ravi", "Priya"],    "Salary": [50000, 60000, 70000]}pdf = pd.DataFrame(data)df = spark.createDataFrame(pdf)display(df)
+import pandas as pddata = {
+      "ID": [101, 102, 103],
+      "Name": ["Arun", "Ravi", "Priya"],
+      "Salary": [50000, 60000, 70000]
+}
+
+pdf = pd.DataFrame(data)df = spark.createDataFrame(pdf)display(df)
 ```
 
 Here, we convert a Pandas DataFrame into a PySpark DataFrame.
@@ -157,7 +182,13 @@ Here, we convert a Pandas DataFrame into a PySpark DataFrame.
 ## **Method 5: PySpark Row Objects**
 
 ```
-from pyspark.sql import Rowdata = [    Row(ID=101, Name="Arun", Salary=50000),    Row(ID=102, Name="Ravi", Salary=60000),    Row(ID=103, Name="Priya", Salary=70000)]df = spark.createDataFrame(data)display(df)
+from pyspark.sql import Rowdata = [
+      Row(ID=101, Name="Arun", Salary=50000),
+      Row(ID=102, Name="Ravi", Salary=60000),
+      Row(ID=103, Name="Priya", Salary=70000)
+]
+
+df = spark.createDataFrame(data)display(df)
 ```
 
 `Row()` allows you to create named records.
@@ -167,7 +198,16 @@ from pyspark.sql import Rowdata = [    Row(ID=101, Name="Arun", Salary=50000),  
 RDD stands for Resilient Distributed Dataset.
 
 ```
-data = [    (101, "Arun", 50000),    (102, "Ravi", 60000),    (103, "Priya", 70000)]rdd = spark.sparkContext.parallelize(data)df = spark.createDataFrame(    rdd,    ["ID", "Name", "Salary"])display(df)
+data = [
+(101, "Arun", 50000),
+(102, "Ravi", 60000),
+(103, "Priya", 70000)]
+
+rdd = spark.sparkContext.parallelize(data)
+
+df = spark.createDataFrame(rdd, ["ID", "Name", "Salary"])
+
+display(df)
 ```
 
 Here, we first create an RDD and then convert it into a DataFrame.
