@@ -79,7 +79,7 @@ Output:
 | 103        | Priya | Hyderabad | 70000  |
 | 104        | Kumar | Bangalore | 45000  |
 
-## **3. Important DataFrame operations**
+## **Important DataFrame operations**
 
 | Operation   | PySpark code                   | Purpose           |
 | ----------- | ------------------------------ | ----------------- |
@@ -95,7 +95,7 @@ Output:
 | Schema      | `df.printSchema()`             | View data types   |
 | Distinct    | `df.distinct()`                | Remove duplicates |
 
-## **4. DataFrame vs SQL Server Table**
+## **DataFrame vs SQL Server Table**
 
 | SQL Server | PySpark / Databricks |
 | ---------- | -------------------- |
@@ -111,7 +111,7 @@ Output:
 The different ways to create a PySpark DataFrame using `spark.createDataFrame()`
 
 
-# **1. Different ways to use createDataFrame()**
+# **Different ways to use createDataFrame()**
 
 | # | Input type           | Example                              |
 | - | -------------------- | ------------------------------------ |
@@ -134,7 +134,9 @@ data = [
       (103, "Priya", 70000)
 ]
 
-columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)display(df)
+columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)
+
+display(df)
 ```
 
 ## **Method 2: List of Lists**
@@ -146,7 +148,9 @@ data = [
       [103, "Priya", 70000]
 ]
 
-columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)display(df)
+columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)
+
+display(df)
 ```
 
 Difference: Tuples use `()` whereas lists use `[]`.
@@ -160,7 +164,9 @@ data = [
       {"ID": 103, "Name": "Priya", "Salary": 70000}
 ]
 
-df = spark.createDataFrame(data)display(df)
+df = spark.createDataFrame(data)
+
+display(df)
 ```
 
 Here, dictionary keys become column names.
@@ -174,7 +180,9 @@ import pandas as pddata = {
       "Salary": [50000, 60000, 70000]
 }
 
-pdf = pd.DataFrame(data)df = spark.createDataFrame(pdf)display(df)
+pdf = pd.DataFrame(data)df = spark.createDataFrame(pdf)
+
+display(df)
 ```
 
 Here, we convert a Pandas DataFrame into a PySpark DataFrame.
@@ -188,7 +196,9 @@ from pyspark.sql import Rowdata = [
       Row(ID=103, Name="Priya", Salary=70000)
 ]
 
-df = spark.createDataFrame(data)display(df)
+df = spark.createDataFrame(data)
+
+display(df)
 ```
 
 `Row()` allows you to create named records.
@@ -217,10 +227,26 @@ Here, we first create an RDD and then convert it into a DataFrame.
 This method allows you to define column names and data types.
 
 ```
-from pyspark.sql.types import (    StructType,    StructField,    IntegerType,    StringType)data = [    (101, "Arun", 50000),    (102, "Ravi", 60000),    (103, "Priya", 70000)]schema = StructType([    StructField("ID", IntegerType(), True),    StructField("Name", StringType(), True),    StructField("Salary", IntegerType(), True)])rdd = spark.sparkContext.parallelize(data)df = spark.createDataFrame(rdd, schema)display(df)
+from pyspark.sql.types import (StructType,    StructField,    IntegerType,    StringType)
+
+data = [
+      (101, "Arun", 50000),
+      (102, "Ravi", 60000),
+      (103, "Priya", 70000)
+]
+
+schema = StructType(
+      [StructField("ID", IntegerType(), True),
+      StructField("Name", StringType(), True),
+      StructField("Salary", IntegerType(), True)]
+)
+
+rdd = spark.sparkContext.parallelize(data)df = spark.createDataFrame(rdd, schema)
+
+display(df)
 ```
 
-# **2. Comparison**
+# **Comparison**
 
 | Method               | Schema definition     | Usage             |
 | -------------------- | --------------------- | ----------------- |
@@ -234,7 +260,7 @@ from pyspark.sql.types import (    StructType,    StructField,    IntegerType,  
 
 **Important:** These are different input representations supported by `createDataFrame()`, not seven completely different DataFrame APIs. Some can also be combined with an explicit schema.
 
-# **3. My recommendation for Data Engineers**
+# **My recommendation for Data Engineers**
 
 Prioritize these four:
 
