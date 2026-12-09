@@ -279,3 +279,6 @@ As a Data Engineer, remember these five concepts:
 3. **Transformation:** Operations such as filter, select, join and groupBy.
 4. **Action:** Operations such as show(), count() and collect().
 5. **Lazy Evaluation:** Spark generally does not execute transformations immediately. It builds an execution plan and executes it when an action is triggered.
+
+## For more information check here
+https://learn.microsoft.com/en-us/azure/databricks/pyspark/reference/classes/dataframe
