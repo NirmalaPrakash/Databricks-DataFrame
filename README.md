@@ -79,11 +79,7 @@ Output:
 | 103        | Priya | Hyderabad | 70000  |
 | 104        | Kumar | Bangalore | 45000  |
 
-Illustrative DataFrame output
-
 ## **3. Important DataFrame operations**
-
-These are commonly used in real-world Data Engineering projects.
 
 | Operation   | PySpark code                   | Purpose           |
 | ----------- | ------------------------------ | ----------------- |
@@ -101,8 +97,6 @@ These are commonly used in real-world Data Engineering projects.
 
 ## **4. DataFrame vs SQL Server Table**
 
-Since you have SQL Server experience, this comparison is important.
-
 | SQL Server | PySpark / Databricks |
 | ---------- | -------------------- |
 | Table      | DataFrame            |
@@ -114,51 +108,104 @@ Since you have SQL Server experience, this comparison is important.
 | INSERT     | write operations     |
 | JOIN       | join()               |
 
-For example:
+The different ways to create a PySpark DataFrame using `spark.createDataFrame()`
 
-**SQL Server**
+# **1. Different ways to use createDataFrame()**
+
+| # | Input type           | Example                              |
+| - | -------------------- | ------------------------------------ |
+| 1 | List of tuples       | `[(1, "Arun"), (2, "Ravi")]`         |
+| 2 | List of lists        | `[[1, "Arun"], [2, "Ravi"]]`         |
+| 3 | List of dictionaries | `[{"id": 1, "name": "Arun"}]`        |
+| 4 | Pandas DataFrame     | `spark.createDataFrame(pdf)`         |
+| 5 | PySpark Row objects  | `[Row(id=1, name="Arun")]`           |
+| 6 | RDD                  | `spark.createDataFrame(rdd)`         |
+| 7 | RDD with schema      | `spark.createDataFrame(rdd, schema)` |
+
+Let's understand each one.
+
+## **Method 1: List of Tuples**
 
 ```
-SELECT *
-FROM Customers
-WHERE Salary > 50000;
+data = [    (101, "Arun", 50000),    (102, "Ravi", 60000),    (103, "Priya", 70000)]columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)display(df)
 ```
 
-**PySpark**
+## **Method 2: List of Lists**
 
 ```
-df.filter(df.Salary > 50000).show()
+data = [    [101, "Arun", 50000],    [102, "Ravi", 60000],    [103, "Priya", 70000]]columns = ["ID", "Name", "Salary"]df = spark.createDataFrame(data, columns)display(df)
 ```
 
-Both perform the same logical filtering operation.
+Difference: Tuples use `()` whereas lists use `[]`.
 
-## **5. How DataFrames work in a real-world Azure Data Engineering project**
+## **Method 3: List of Dictionaries**
 
-Consider a banking project.
+```
+data = [    {"ID": 101, "Name": "Arun", "Salary": 50000},    {"ID": 102, "Name": "Ravi", "Salary": 60000},    {"ID": 103, "Name": "Priya", "Salary": 70000}]df = spark.createDataFrame(data)display(df)
+```
 
-**Source data**
+Here, dictionary keys become column names.
 
-CSV / JSON / Parquet / SQL Server
+## **Method 4: Pandas DataFrame**
 
-**Read data into DataFrame**
+```
+import pandas as pddata = {    "ID": [101, 102, 103],    "Name": ["Arun", "Ravi", "Priya"],    "Salary": [50000, 60000, 70000]}pdf = pd.DataFrame(data)df = spark.createDataFrame(pdf)display(df)
+```
 
-PySpark: spark.read
+Here, we convert a Pandas DataFrame into a PySpark DataFrame.
 
-**Transform DataFrame**
+## **Method 5: PySpark Row Objects**
 
-Filter, Join, GroupBy, Remove duplicates, Handle NULLs
+```
+from pyspark.sql import Rowdata = [    Row(ID=101, Name="Arun", Salary=50000),    Row(ID=102, Name="Ravi", Salary=60000),    Row(ID=103, Name="Priya", Salary=70000)]df = spark.createDataFrame(data)display(df)
+```
 
-**Write DataFrame**
+`Row()` allows you to create named records.
 
-Delta Lake / Parquet
+## **Method 6: Using RDD**
 
-**Gold Layer**
+RDD stands for Resilient Distributed Dataset.
 
-Business-ready banking analytics
+```
+data = [    (101, "Arun", 50000),    (102, "Ravi", 60000),    (103, "Priya", 70000)]rdd = spark.sparkContext.parallelize(data)df = spark.createDataFrame(    rdd,    ["ID", "Name", "Salary"])display(df)
+```
 
-For example, you might read SBI banking transactions into a DataFrame, remove duplicate transactions, calculate total transactions per customer, and save the result as a Delta table.
+Here, we first create an RDD and then convert it into a DataFrame.
 
-## **6. Important concepts to understand**
+## **Method 7: RDD with Explicit Schema**
+
+This method allows you to define column names and data types.
+
+```
+from pyspark.sql.types import (    StructType,    StructField,    IntegerType,    StringType)data = [    (101, "Arun", 50000),    (102, "Ravi", 60000),    (103, "Priya", 70000)]schema = StructType([    StructField("ID", IntegerType(), True),    StructField("Name", StringType(), True),    StructField("Salary", IntegerType(), True)])rdd = spark.sparkContext.parallelize(data)df = spark.createDataFrame(rdd, schema)display(df)
+```
+
+# **2. Comparison**
+
+| Method               | Schema definition     | Usage             |
+| -------------------- | --------------------- | ----------------- |
+| List of tuples       | Manual or inferred    | Common            |
+| List of lists        | Manual or inferred    | Common            |
+| List of dictionaries | Usually inferred      | Sample data       |
+| Pandas DataFrame     | Inherited from Pandas | Pandas conversion |
+| Row objects          | Usually inferred      | Named records     |
+| RDD                  | Manual or inferred    | Distributed data  |
+| RDD + Schema         | Explicit              | Controlled schema |
+
+**Important:** These are different input representations supported by `createDataFrame()`, not seven completely different DataFrame APIs. Some can also be combined with an explicit schema.
+
+# **3. My recommendation for Data Engineers**
+
+Prioritize these four:
+
+1. List of tuples.
+2. List of dictionaries.
+3. Row objects.
+4. RDD with explicit schema.
+
+Especially learn `StructType` and `StructField` because defining schemas is important in production Databricks pipelines.
+
+## **Important concepts to understand**
 
 As a Data Engineer, remember these five concepts:
 
