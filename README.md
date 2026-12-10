@@ -540,7 +540,12 @@ delta_table = DeltaTable.forName(spark, "banking.silver.customers")
 These are Python libraries, not PySpark modules.
 
 ```
-import osimport jsonimport datetimeimport reimport pandas as pdfrom datetime import date, datetime, timedelta
+import os
+import json
+import datetime
+import re
+import pandas as pdfrom datetime
+import date, datetime, timedelta
 ```
 
 | Library    | Purpose                       |
